@@ -2,9 +2,9 @@
 RECORD CHECK  -  my version
 ===========================
 
-Name  : Neema Umukundwa
-Lane  :  Cyber 
-Date  : 08/10/2026
+Name  :Neema Umukundwa
+Lane  :  Cyber
+Date  :
 
 Run it:   python template.py
 
@@ -12,23 +12,35 @@ Work through the numbered sections in order. Each one tells you what it must do.
 Delete these instructions as you replace them with your code.
 """
 
-label = input("Enter IP: ")     
-first = float(input("Enter 1st number: "))   
-second = float(input("Enter 2nd number: "))   
 
+def parse_line(raw_line):
+    record = {}
+    for piece in raw_line.strip().split(","):
+        key, value = piece.split("=")
+        clean_key = key.strip().lower()
+        clean_value =value.strip()
 
-difference = first - second   
-percent = (first / second) * 100     
+        if clean_key == "attempts":
+            record[clean_key] = int(clean_value)
+        else:
+            record[clean_key] = clean_value.lower()
+    return record
 
+def status_of(record):
+    if record["attempts"] >= 5 and record["result"] == "failed":
+        return "FLAGGED"
+    return "OK"
 
-print()
-print("=" * 34)
-print(f"  RECORD CHECK  -  {label}")
-print("=" * 34)
+messy_records = [
+    "SRC=10.0.0.5,ATTEMPTS=12,RESULT=FAILED",
+    " src = 10.0.0.8 , attempts = 1 , result = success ",
+    "Src=20.0.6.9, Attempts=8, Result=Failed",
+    " SRC=20.0.8.5 , ATTEMPTS=2 , RESULT=failed ",
+    "src=77.7.2.0, attempts = 9 , result = FAILED "
+]
 
-print(f" {'First':<14}: {first:>10.2f}")
-print(f" {'Second':<14}: {second:>10.2f}")
-print(f" {'Difference':<14}: {difference:>10.2f}")
-print(f" {'Percent':<14}: {percent:>10.2f} %")
-print("=" * 34)
+for messy_record in messy_records:
+    record = parse_line(messy_record)
+    status = status_of(record)
+    print(record, status)
 
